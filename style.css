@@ -1,0 +1,1777 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Scrollbar customizada ===== */
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #7C5CFC #0b0b0f;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7C5CFC;
+    border-radius: 999px;
+    border: 2px solid #0b0b0f; /* "aperta" a barra, deixando ela mais fina que o trilho */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8f6bff;
+}
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+header {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 40;
+
+    font-size: 35px;
+    padding: 15px 6%;
+    letter-spacing: 1px;
+    font-family: 'inter', sans-serif;
+    font-weight: 600;
+    background: rgba(10, 10, 10, 0.329);
+    height: 60px;
+    backdrop-filter: 12px;
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25)
+}
+
+
+
+.logo {
+    position: relative;
+}
+
+
+body {
+
+    background-color: #0b0b0f;
+    color: #fff;
+    font-family: 'inter', sans-serif;
+    overflow-x: hidden;
+
+}
+
+h1 {
+
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    pointer-events: none; /* deixa o clique passar direto pro canvas da letra D, por baixo */
+
+    font-size: clamp(1.8rem, 3.8vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    max-width: 760px;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+
+    position: relative;
+    z-index: 1;
+    pointer-events: none; /* mesma lógica do h1 */
+
+    color: rgba(255, 255, 255, 0.6);
+    font-size: clamp(0.9rem, 1.1vw, 1rem);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 1.75rem;
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+    color: inherit;
+
+}
+
+ul {
+    list-style: none;
+}
+
+p {
+
+    color: #fff;
+}
+
+.button {
+    cursor: pointer;
+    border: none;
+    background-color: #E23838;
+    color: #fff;
+    font-family: 'inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(226, 56, 56, 0.35);
+    transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.button:hover {
+    background-color: #ff4b4b;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(226, 56, 56, 0.5);
+}
+
+.button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 6px 16px rgba(226, 56, 56, 0.35);
+}
+
+
+
+
+
+.navbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: radial-gradient(circle at top,
+            #262663 0%,
+            #14142B 30%,
+            #0B0B0F 100%);
+
+    z-index: -3;
+}
+
+/* ===== Fundo de estrelas — fixo, cobre a página inteira, sempre visível ===== */
+#stars-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -2;
+}
+
+/* ===== Seção hero — onde a letra "D" em partículas aparece ===== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 60px;
+    padding-bottom: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding-left: 6%;
+    padding-right: 6%;
+}
+
+#particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -1; /* fica atrás do conteúdo, só dentro da hero */
+    touch-action: none; /* evita que o navegador capture o gesto antes do JS (arrastar/clicar) */
+    cursor: grab;
+}
+
+
+.menu-button {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.menu-button span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 999px;
+    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+}
+
+.menu-button:hover {
+    background: rgba(124, 92, 252, 0.15);
+}
+
+.menu-button:hover span {
+    background: #ac9bfc;
+}
+
+.menu-button:active {
+    transform: scale(0.93);
+}
+
+.dropdown-menu {
+
+    position: absolute;
+
+    top: 75px;
+    left: 6%;
+    z-index: 10;
+
+    width: 220px;
+
+    background: rgba(20, 20, 20, .95);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(124, 92, 252, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition: all .35s ease;
+}
+
+.dropdown-menu a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: .3s;
+}
+
+.dropdown-menu a:hover {
+
+    color: #7C5CFC;
+
+    transform: translateX(6px);
+
+}
+
+.dropdown-menu.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+.menu-button.active span:nth-child(1){
+
+    transform: translateY(9px) rotate(45deg);
+
+}
+
+.menu-button.active span:nth-child(2){
+
+    opacity:0;
+
+}
+
+.menu-button.active span:nth-child(3){
+
+    transform: translateY(-9px) rotate(-45deg);
+
+}
+
+/* ===== Seção "O mercado paga bem?" ===== */
+.salary {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 6% 5rem;
+}
+
+.salary-card {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.salary-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2.25rem;
+}
+
+.salary-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.salary-level {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.salary-bars {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.salary-bar-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .8rem;
+}
+
+.salary-bar {
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.salary-bar-br {
+    background: linear-gradient(90deg, #2dd4bf, #14b8a6);
+}
+
+.salary-bar-intl {
+    background: linear-gradient(90deg, #ff6b6b, #E23838);
+}
+
+.salary-value {
+    font-size: .82rem;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+}
+
+.salary-value small {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.salary-legend {
+    display: flex;
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: .82rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.salary-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.salary-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.salary-dot-br {
+    background: #2dd4bf;
+}
+
+.salary-dot-intl {
+    background: #E23838;
+}
+
+.salary-disclaimer {
+    margin-top: 1rem;
+    font-size: .75rem;
+    color: rgba(255, 255, 255, 0.35);
+    line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+    .salary-row {
+        grid-template-columns: 1fr;
+        gap: .5rem;
+    }
+}
+
+/* ===== Seção de projetos de alunos ===== */
+.projects {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 6%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.project-card {
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Card estilo "capa de marketing": foto de fundo + degradê + texto grande sobreposto */
+.project-preview {
+    position: relative;
+    height: 340px;
+    background-size: 100% 100%, cover;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    overflow: hidden;
+}
+
+.project-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(5, 5, 8, 0.96) 100%);
+}
+
+.project-preview {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-preview {
+    transform: scale(1.04);
+}
+
+.project-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+    color: #fff;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+}
+
+.project-preview-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 1.4rem;
+}
+
+.project-preview-text h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: .3rem;
+    line-height: 1.25;
+}
+
+.project-author {
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.project-tags span {
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.projects-disclaimer {
+    text-align: center;
+    font-size: .78rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 2rem;
+}
+
+/* ===== Seção de reconhecimento/diplomas ===== */
+.recognition {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 6% 3rem;
+}
+
+.recognition-card {
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(45, 212, 191, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(20, 20, 43, 0.9), rgba(10, 10, 14, 0.95));
+}
+
+.recognition-badge {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    color: #2dd4bf;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+}
+
+.recognition-badge svg {
+    width: 34px;
+    height: 34px;
+}
+
+.recognition-badge span {
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.recognition-content h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    margin: .6rem 0 1rem;
+    color: #fff;
+}
+
+.recognition-content > p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: .92rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 560px;
+}
+
+.recognition-content strong {
+    color: #fff;
+}
+
+.recognition-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1.25rem;
+}
+
+.recognition-compare-item {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.recognition-compare-item strong {
+    font-size: .9rem;
+    color: #2dd4bf;
+}
+
+.recognition-compare-item span {
+    font-size: .82rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+}
+
+.recognition-disclaimer {
+    font-size: .75rem;
+    color: rgba(255, 255, 255, 0.35);
+    line-height: 1.5;
+    max-width: 100% !important;
+}
+
+@media (max-width: 800px) {
+    .recognition-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+    }
+
+    .recognition-content > p {
+        max-width: 100%;
+    }
+
+    .recognition-compare {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+}
+
+/* ===== Seção de garantia ===== */
+.guarantee {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 6% 3rem;
+}
+
+.guarantee-card {
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(124, 92, 252, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(20, 20, 43, 0.9), rgba(10, 10, 14, 0.95));
+    overflow: hidden;
+}
+
+.guarantee-seal {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guarantee-seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.35);
+    animation: guarantee-seal-spin 22s linear infinite;
+}
+
+@keyframes guarantee-seal-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.guarantee-seal-icon {
+    position: relative;
+    z-index: 1;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    color: #ac9bfc;
+    background: rgba(124, 92, 252, 0.14);
+    border: 1px solid rgba(124, 92, 252, 0.4);
+}
+
+.guarantee-seal-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.guarantee-seal-icon span {
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.guarantee-content h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    margin: .6rem 0 1rem;
+    color: #fff;
+}
+
+.guarantee-content > p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: .92rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 560px;
+}
+
+.guarantee-content strong {
+    color: #fff;
+}
+
+.guarantee-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guarantee-step-number {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #ac9bfc;
+    margin-bottom: .4rem;
+}
+
+.guarantee-step p {
+    font-size: .85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+    .guarantee-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+    }
+
+    .guarantee-content > p {
+        max-width: 100%;
+    }
+
+    .guarantee-steps {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+}
+
+/* ===== CTA final, antes do footer ===== */
+.final-cta {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 6% 6rem;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .9rem;
+}
+
+.final-cta p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .95rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+.final-cta .button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ===== Selo de alunos (avatares + contador) ===== */
+.student-badge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+    pointer-events: none; /* é só decorativo, deixa o clique passar pro canvas da letra D */
+}
+
+.student-avatars {
+    display: flex;
+    align-items: center;
+}
+
+.student-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    border: 2px solid #34d399;
+    box-shadow: 0 0 0 3px #05070d;
+    margin-left: -12px;
+}
+
+.student-avatar:first-child {
+    margin-left: 0;
+}
+
+.student-avatar-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    color: #34d399;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.student-badge p {
+    font-size: .9rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: left;
+    max-width: 260px;
+    line-height: 1.4;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #ac9bfc;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.nav-buttons {
+
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-left: auto; /* empurra os botões pra ponta direita, sempre */
+
+}
+
+/* ===== Menu horizontal (desktop) ===== */
+.nav-links {
+    display: none; /* escondido por padrão — some no mobile, aparece via media query abaixo */
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: normal;
+    color: rgba(255, 255, 255, 0.7);
+    padding-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #ac9bfc, transparent);
+    opacity: 0;
+    transform: scaleX(0.6);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #fff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+@media (min-width: 900px) {
+    .nav-links {
+        display: flex;
+    }
+
+    .menu-button {
+        display: none; /* no desktop o menu já vai todo na horizontal, não precisa do hambúrguer */
+    }
+}
+
+/* ===== Seção de cursos/trilhas ===== */
+.courses {
+    position: relative;
+    z-index: 1;
+    padding: 3.5rem 6% 7rem;
+}
+
+.courses-header {
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+.courses-header h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    margin-bottom: .75rem;
+}
+
+.courses-header p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.course-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 2rem 1.65rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.course-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, var(--accent, #7C5CFC) 0%, transparent 70%);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.course-icon {
+    position: relative;
+    z-index: 1;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--accent, #7C5CFC);
+    background: color-mix(in srgb, var(--accent, #7C5CFC) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent, #7C5CFC) 40%, transparent);
+}
+
+.course-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.course-card h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: .6rem;
+    color: #fff;
+}
+
+.course-card p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: .88rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+}
+
+.course-duration {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.course-duration svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== Seção "Além das aulas" (benefícios) ===== */
+.benefits {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 6% 5rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 2.25rem 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #2dd4bf 0%, transparent 70%);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.benefit-icon {
+    position: relative;
+    z-index: 1;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: #2dd4bf;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+.benefit-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.benefit-card h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .6rem;
+}
+
+.benefit-card p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: .86rem;
+    line-height: 1.55;
+}
+
+/* ===== Footer ===== */
+.footer {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 6% 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #000;
+    overflow: hidden;
+}
+
+.footer-watermark {
+    position: absolute;
+    top: -2vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    font-size: clamp(4.5rem, 16vw, 12rem);
+    font-weight: 800;
+    letter-spacing: 6px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.04);
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: .9rem;
+    line-height: 1.6;
+    margin: 1rem 0 1.5rem;
+    max-width: 320px;
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: 700;
+    left: 0;
+}
+
+.footer-social {
+    display: flex;
+    gap: .75rem;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.7);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.footer-social svg {
+    width: 18px;
+    height: 18px;
+}
+
+.footer-social a:hover {
+    background: rgba(124, 92, 252, 0.15);
+    border-color: rgba(124, 92, 252, 0.4);
+    color: #ac9bfc;
+    transform: translateY(-2px);
+}
+
+.footer-links h4 {
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: 1.1rem;
+    color: #fff;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: .88rem;
+    transition: color 0.2s ease;
+    width: fit-content;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.partners {
+    position: relative;
+    z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+    overflow: hidden;
+}
+
+.partners-label {
+    display: block;
+    font-size: .8rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 1.5rem;
+    padding: 0 6%;
+}
+
+/* Container que esconde o excesso da faixa (o "olho mágico" do carrossel) */
+.partners-marquee {
+    overflow: hidden;
+    max-width: 700px;
+    margin: 0 auto;
+    /* esmaece as bordas — logo entra/sai suave, sem corte seco */
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* A faixa com os logos duplicados, deslizando sem parar */
+.partners-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 2rem;
+    animation: partners-scroll 20s linear infinite;
+}
+
+/* pausa ao passar o mouse — dá pra "ler" os logos com calma */
+.partners-marquee:hover .partners-track {
+    animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* -50% porque a lista está duplicada — anda exatamente 1 cópia e reinicia sem emenda */
+        transform: translateX(-50%);
+    }
+}
+
+/* Troque cada .partner-logo por um <img> com a logo real da empresa parceira quando tiver */
+.partner-logo {
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    opacity: 0.75;
+}
+
+.partner-logo:hover {
+    color: #fff;
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.75rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: .8rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-legal a {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: .8rem;
+    transition: color 0.2s ease;
+}
+
+.footer-legal a:hover {
+    color: #fff;
+}
+
+@media (max-width: 800px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Responsividade do header ===== */
+@media (max-width: 640px) {
+    header {
+        padding: 15px 4%;
+        gap: .8rem;
+    }
+
+    .logo span {
+        font-size: 20px;
+    }
+
+    .btnlogin {
+        display: none; /* em telas pequenas, mantém só o CTA principal visível */
+    }
+}
+
+@media (max-width: 380px) {
+    header {
+        gap: .5rem;
+    }
+
+    .logo span {
+        font-size: 17px;
+    }
+
+    .bntstart {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .dropdown-menu {
+        width: min(220px, 80vw);
+    }
+}
+
+/* ===== Seção "Sobre" ===== */
+.about {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 6%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.about-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.section-eyebrow {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #ac9bfc;
+    margin-bottom: .9rem;
+}
+
+.about-text h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+    color: #fff;
+}
+
+.about-text p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .95rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    max-width: 520px;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: .35rem;
+}
+
+.stat span {
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Depoimentos ===== */
+.testimonials {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 6%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 1.75rem;
+}
+
+.testimonial-quote {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: .92rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(124, 92, 252, 0.15);
+    border: 1px solid rgba(124, 92, 252, 0.35);
+    color: #ac9bfc;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.testimonial-author strong {
+    display: block;
+    font-size: .88rem;
+    color: #fff;
+}
+
+.testimonial-author span {
+    font-size: .78rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== FAQ ===== */
+.faq {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 6%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 1.1rem 1.4rem;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .95rem;
+    color: #fff;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-item p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: .88rem;
+    line-height: 1.6;
+    margin-top: .9rem;
+}
+
+/* ===== Contato ===== */
+.contact {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 6%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contact-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-info h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.contact-info p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .92rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    max-width: 380px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.contact-details a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: .92rem;
+    transition: color 0.2s ease;
+    width: fit-content;
+}
+
+.contact-details a:hover {
+    color: #ac9bfc;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 1.75rem;
+}
+
+.contact-form label {
+    font-size: .82rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: .75rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    font-family: 'inter', sans-serif;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    color: #fff;
+    font-size: .9rem;
+    resize: vertical;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: rgba(124, 92, 252, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.contact-submit {
+    margin-top: 1.25rem;
+    width: 100%;
+}
+
+.contact-form-note {
+    font-size: .82rem;
+    color: #7ee787;
+    margin-top: .85rem;
+    min-height: 1.2em;
+}
+
+@media (max-width: 800px) {
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text p {
+        max-width: 100%;
+    }
+}
+
+.btnlogin {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'inter', sans-serif;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+}
+
+.btnlogin:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.btnlogin:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.bntstart {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'inter', sans-serif;
+    background: #7C5CFC;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 14px rgba(124, 92, 252, 0.35);
+}
+
+.bntstart:hover {
+    background: #8f6bff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124, 92, 252, 0.5);
+}
+
+.bntstart:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 4px 14px rgba(124, 92, 252, 0.35);
+}

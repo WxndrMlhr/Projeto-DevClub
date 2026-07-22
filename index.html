@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="icon" href="./Assets/dev logo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dev — Formações e trilhas em programação e IA</title>
+    <meta name="description" content="A The Dev é uma escola de tecnologia focada em formações e trilhas práticas de Frontend, Backend, UI/UX, DevOps e mais. Aprenda do zero ao avançado.">
+
+    <!-- Open Graph — como o link aparece quando compartilhado (WhatsApp, LinkedIn, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Dev — Formações e trilhas em programação e IA">
+    <meta property="og:description" content="Construindo experiências digitais com design moderno e código limpo. Conheça nossas formações e trilhas.">
+    <meta property="og:image" content="./Assets/dev logo.png">
+    <meta property="og:locale" content="pt_BR">
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./stars-bg.js" defer></script>
+    <script src="./particle-bg.js" defer></script>
+    <script src="./script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="background"></div>
+    <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+    <header class="header">
+
+        <button class="menu-button" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="#" class="logo">
+            <span>The Dev</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#inicio">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#cursos">Formações</a>
+            <a href="#">MBA</a>
+            <a href="#">Blog</a>
+            <a href="#">Newsletter</a>
+            <a href="#depoimentos">Nossos Alunos</a>
+        </nav>
+
+        <div class="dropdown-menu">
+
+            <a href="#inicio">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#cursos">Formações</a>
+            <a href="#">MBA</a>
+            <a href="#">Blog</a>
+            <a href="#">Newsletter</a>
+            <a href="#depoimentos">Nossos Alunos</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contato">Contato</a>
+
+        </div>
+
+
+        <div class="nav-buttons">
+
+            <button class="btnlogin">Entrar</button>
+            <button class="bntstart">Cadastrar</button>
+
+        </div>
+
+
+
+    </header>
+
+    <main>
+
+    <section class="hero" id="inicio">
+        <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+        <h1>Construindo experiências digitais.
+        </h1>
+        <p>Design moderno.
+            Código limpo.
+            Experiências inesquecíveis.
+        </p>
+
+        <button href="#" class="button">Começar agora</button>
+
+        <div class="student-badge">
+            <div class="student-avatars">
+                <span class="student-avatar" style="background-image: url('https://i.pravatar.cc/100?img=32'), linear-gradient(135deg, #7C5CFC, #2dd4bf)"></span>
+                <span class="student-avatar" style="background-image: url('https://i.pravatar.cc/100?img=12'), linear-gradient(135deg, #f472b6, #7C5CFC)"></span>
+                <span class="student-avatar" style="background-image: url('https://i.pravatar.cc/100?img=47'), linear-gradient(135deg, #facc15, #f97316)"></span>
+                <span class="student-avatar student-avatar-more">+</span>
+            </div>
+            <p>+25 mil alunos e alunas no Brasil e no mundo. Junte-se a eles.</p>
+        </div>
+    </section>
+
+    <section class="about" id="sobre">
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <span class="section-eyebrow">Sobre a The Dev</span>
+                <h2>Ensinamos tecnologia de um jeito que faz sentido.</h2>
+                <p>A The Dev nasceu pra resolver um problema simples: cursos técnicos que ensinam teoria demais e prática de menos. Aqui você aprende construindo projetos reais, do primeiro commit ao deploy.</p>
+                <p>Nossas formações e trilhas foram desenhadas por quem trabalha no mercado, pensando em quem quer sair do zero — ou destravar o próximo nível — sem enrolação.</p>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat">
+                    <strong>1.200+</strong>
+                    <span>Alunos formados</span>
+                </div>
+                <div class="stat">
+                    <strong>6</strong>
+                    <span>Formações e trilhas</span>
+                </div>
+                <div class="stat">
+                    <strong>4.8/5</strong>
+                    <span>Avaliação média</span>
+                </div>
+                <div class="stat">
+                    <strong>92%</strong>
+                    <span>Empregabilidade</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="partners" id="parceiros">
+        <span class="partners-label">Empresas parceiras com o The Dev</span>
+
+        <!-- Texto simples por enquanto — troque cada <span class="partner-logo"> por um <img src="logo-real.svg">
+             quando tiver as logos de verdade das empresas parceiras.
+             A lista aparece duas vezes de propósito (mesmo conteúdo repetido) — é o truque pra criar o loop infinito sem emenda. -->
+        <div class="partners-marquee">
+            <div class="partners-track">
+
+                <span class="partner-logo">Nubank</span>
+                <span class="partner-logo">Mercado Livre</span>
+                <span class="partner-logo">Stone</span>
+                <span class="partner-logo">XP Inc</span>
+                <span class="partner-logo">Unimed</span>
+                <span class="partner-logo">CVC</span>
+
+                <!-- segunda cópia idêntica, pra fechar o loop -->
+                <span class="partner-logo" aria-hidden="true">Nubank</span>
+                <span class="partner-logo" aria-hidden="true">Mercado Livre</span>
+                <span class="partner-logo" aria-hidden="true">Stone</span>
+                <span class="partner-logo" aria-hidden="true">XP Inc</span>
+                <span class="partner-logo" aria-hidden="true">Unimed</span>
+                <span class="partner-logo" aria-hidden="true">CVC</span>
+
+            </div>
+        </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="courses" id="cursos">
+
+        <div class="courses-header">
+            <h2>Formações e trilhas</h2>
+            <p>Escolha o caminho certo pra sua carreira, do zero até avançado.</p>
+        </div>
+
+        <!-- Conteúdo de exemplo — troque título, descrição, duração, cor (--accent) e o href de cada card -->
+        <div class="courses-grid">
+
+            <a href="#" class="course-card" style="--accent:#2dd4bf">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="8" y1="14" x2="14" y2="14"></line>
+                    </svg>
+                </div>
+                <h3>Formação Frontend</h3>
+                <p>HTML5, CSS3, JavaScript e React — construa interfaces modernas do zero.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    40h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#f97316">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
+                        <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+                        <circle cx="7" cy="7" r="0.8" fill="currentColor" stroke="none"></circle>
+                        <circle cx="7" cy="17" r="0.8" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </div>
+                <h3>Formação Backend</h3>
+                <p>Node.js, APIs REST, autenticação e bancos de dados escaláveis.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    45h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#60a5fa">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="8 6 3 12 8 18"></polyline>
+                        <polyline points="16 6 21 12 16 18"></polyline>
+                    </svg>
+                </div>
+                <h3>Formação Full Stack</h3>
+                <p>Front e back numa formação só — do banco de dados até a interface.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    60h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#f472b6">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                        <line x1="11" y1="18" x2="13" y2="18"></line>
+                    </svg>
+                </div>
+                <h3>Formação Mobile</h3>
+                <p>Desenvolva aplicativos para iOS e Android com uma base sólida.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    35h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#22d3ee">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="2"></circle>
+                        <ellipse cx="12" cy="12" rx="9" ry="3.5"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"></ellipse>
+                    </svg>
+                </div>
+                <h3>Trilha React</h3>
+                <p>Componentes, hooks e todo o ecossistema React na prática.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    20h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#34d399">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                        <path d="M12 2 21 7v10l-9 5-9-5V7Z"></path>
+                    </svg>
+                </div>
+                <h3>Trilha Node.js</h3>
+                <p>Construa APIs e serviços rápidos com JavaScript no back-end.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    18h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#a78bfa">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="2.2"></circle>
+                        <circle cx="18" cy="6" r="2.2"></circle>
+                        <circle cx="12" cy="18" r="2.2"></circle>
+                        <path d="M7.8 7.4 10.5 16"></path>
+                        <path d="M16.2 7.4 13.5 16"></path>
+                    </svg>
+                </div>
+                <h3>Formação IA &amp; Automações</h3>
+                <p>Gestão de IA, automações com N8N e ferramentas como Claude.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    24h
+                </span>
+            </a>
+
+            <a href="#" class="course-card" style="--accent:#facc15">
+                <div class="course-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="20" x2="4" y2="10"></line>
+                        <line x1="10" y1="20" x2="10" y2="4"></line>
+                        <line x1="16" y1="20" x2="16" y2="14"></line>
+                        <line x1="4" y1="20" x2="20" y2="20"></line>
+                    </svg>
+                </div>
+                <h3>Trilha Análise de Dados</h3>
+                <p>Do SQL a dashboards no PowerBI, pra decisões orientadas a dados.</p>
+                <span class="course-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    22h
+                </span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="recognition" id="reconhecimento">
+
+        <div class="recognition-card">
+
+            <div class="recognition-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 20 5v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V5Z"></path>
+                    <polyline points="8.5 12 11 14.5 15.5 9.5"></polyline>
+                </svg>
+                <span>MEC</span>
+            </div>
+
+            <div class="recognition-content">
+                <span class="section-eyebrow">Reconhecimento oficial</span>
+                <h2>Diploma com validade de verdade</h2>
+                <p>As <strong>Formações</strong> da The Dev são realizadas em parceria com uma instituição de ensino credenciada no MEC, e emitem diploma com validade nacional — não é só um certificado de participação.</p>
+
+                <div class="recognition-compare">
+                    <div class="recognition-compare-item">
+                        <strong>Formações</strong>
+                        <span>Diploma reconhecido pelo MEC, com carga horária oficial</span>
+                    </div>
+                    <div class="recognition-compare-item">
+                        <strong>Trilhas</strong>
+                        <span>Certificado de conclusão, com carga horária declarada</span>
+                    </div>
+                </div>
+
+                <p class="recognition-disclaimer">Conteúdo de exemplo — antes de publicar de verdade, atualize com o nome da instituição parceira (se houver) e as condições exatas de reconhecimento junto ao MEC.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="benefits" id="beneficios">
+
+        <div class="courses-header">
+            <h2>Além das aulas, você também recebe</h2>
+        </div>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+                        <line x1="8.5" y1="12.5" x2="8.5" y2="10"></line>
+                        <line x1="12" y1="13.5" x2="12" y2="8.5"></line>
+                        <line x1="15.5" y1="12.5" x2="15.5" y2="11"></line>
+                    </svg>
+                </div>
+                <h3>Suporte e atualizações</h3>
+                <p>Tire dúvidas com quem entende, sempre que precisar.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.4-4.2A8.5 8.5 0 1 1 8 19.5Z"></path>
+                        <path d="M8.5 9.8c0 3 3.7 6 6.7 6l1-1.7-2.6-1-1 1.2a5.7 5.7 0 0 1-2.6-2.6l1.2-1-1-2.6Z"></path>
+                    </svg>
+                </div>
+                <h3>Comunidade no WhatsApp</h3>
+                <p>Grupo ativo com alunos e time da The Dev.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"></path>
+                        <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>
+                    </svg>
+                </div>
+                <h3>E-books autorais e exclusivos</h3>
+                <p>Materiais aprofundados para consultar quando precisar.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="13" rx="2.5"></rect>
+                        <line x1="7" y1="8.5" x2="14" y2="8.5"></line>
+                        <line x1="7" y1="11.5" x2="12" y2="11.5"></line>
+                        <path d="M9 21.5 12 19.5l3 2v-4.5H9Z"></path>
+                    </svg>
+                </div>
+                <h3>Certificado de conclusão</h3>
+                <p>Comprove sua jornada e fortaleça seu portfólio.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="salary" id="mercado">
+
+        <div class="courses-header">
+            <h2>O mercado paga bem?</h2>
+        </div>
+
+        <div class="salary-card">
+
+            <h3>Desenvolvedor(a) Full Stack &middot; Valores anuais</h3>
+
+            <div class="salary-row">
+                <span class="salary-level">Júnior</span>
+                <div class="salary-bars">
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-br" style="width: 10%"></div>
+                        <span class="salary-value">R$ 48.000</span>
+                    </div>
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-intl" style="width: 19%"></div>
+                        <span class="salary-value">R$ 92.400 <small>(US$ 18.000)</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="salary-row">
+                <span class="salary-level">Pleno</span>
+                <div class="salary-bars">
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-br" style="width: 17%"></div>
+                        <span class="salary-value">R$ 84.000</span>
+                    </div>
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-intl" style="width: 35%"></div>
+                        <span class="salary-value">R$ 168.300 <small>(US$ 33.000)</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="salary-row">
+                <span class="salary-level">Sênior</span>
+                <div class="salary-bars">
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-br" style="width: 30%"></div>
+                        <span class="salary-value">R$ 144.000</span>
+                    </div>
+                    <div class="salary-bar-wrap">
+                        <div class="salary-bar salary-bar-intl" style="width: 55%"></div>
+                        <span class="salary-value">R$ 265.200 <small>(US$ 52.000)</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="salary-legend">
+                <span><i class="salary-dot salary-dot-br"></i> Brasil</span>
+                <span><i class="salary-dot salary-dot-intl"></i> Internacional (remoto)</span>
+            </div>
+
+            <p class="salary-disclaimer">Valores aproximados, baseados em médias de mercado — servem como referência, não como garantia de faixa salarial.</p>
+
+        </div>
+
+    </section>
+
+    <section class="testimonials" id="depoimentos">
+
+        <div class="courses-header">
+            <h2>Quem já passou por aqui</h2>
+            <p>Histórias reais de quem trocou de carreira ou destravou o próximo nível.</p>
+        </div>
+
+        <div class="testimonials-grid">
+
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Sai do zero absoluto e em 5 meses já tinha meu primeiro projeto freelance. O jeito que a trilha é organizada faz toda diferença."</p>
+                <div class="testimonial-author">
+                    <span class="testimonial-avatar">M</span>
+                    <div>
+                        <strong>Marina Alves</strong>
+                        <span>Formação Frontend</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Já eram alguns anos de mercado, mas a trilha de automação me abriu outra área dentro da empresa. Voltei pra fazer mais uma."</p>
+                <div class="testimonial-author">
+                    <span class="testimonial-avatar">R</span>
+                    <div>
+                        <strong>Rafael Costa</strong>
+                        <span>Formação IA &amp; Automações</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"O suporte da comunidade foi essencial. Toda dúvida que eu tinha, alguém já tinha passado por ela antes."</p>
+                <div class="testimonial-author">
+                    <span class="testimonial-avatar">J</span>
+                    <div>
+                        <strong>Julia Santos</strong>
+                        <span>Formação Backend</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="projects" id="projetos">
+
+        <div class="courses-header">
+            <h2>Projetos que nossos alunos construíram</h2>
+            <p>Do primeiro exercício ao portfólio pronto pra entrevista — tudo feito na prática.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-preview" style="--proj-accent-1:#2dd4bf; --proj-accent-2:#0f172a; background-image: url('./assets/dashboard-financeiro.png'), linear-gradient(135deg, var(--proj-accent-1), var(--proj-accent-2))">
+                    <span class="project-tag">Formação Frontend</span>
+                    <div class="project-preview-text">
+                        <h3>Dashboard financeiro</h3>
+                        <span class="project-author">por Ana Costa</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>React</span>
+                    <span>Chart.js</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview" style="--proj-accent-1:#60a5fa; --proj-accent-2:#1e1b4b; background-image: url('./assets/app-delivery.png'), linear-gradient(135deg, var(--proj-accent-1), var(--proj-accent-2))">
+                    <span class="project-tag">Formação Mobile</span>
+                    <div class="project-preview-text">
+                        <h3>App de delivery</h3>
+                        <span class="project-author">por Bruno Lima</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>React Native</span>
+                    <span>Node</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview" style="--proj-accent-1:#f472b6; --proj-accent-2:#1e1b4b; background-image: url('./assets/landing-page-ia.png'), linear-gradient(135deg, var(--proj-accent-1), var(--proj-accent-2))">
+                    <span class="project-tag">Formação Full Stack</span>
+                    <div class="project-preview-text">
+                        <h3>Landing page com IA</h3>
+                        <span class="project-author">por Camila Rocha</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>HTML/CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview" style="--proj-accent-1:#facc15; --proj-accent-2:#1e1b4b; background-image: url('./assets/sistema-gestao.png'), linear-gradient(135deg, var(--proj-accent-1), var(--proj-accent-2))">
+                    <span class="project-tag">Formação Backend</span>
+                    <div class="project-preview-text">
+                        <h3>Sistema de gestão</h3>
+                        <span class="project-author">por Diego Alves</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>Node</span>
+                    <span>PostgreSQL</span>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="projects-disclaimer">As imagens de fundo são fotos aleatórias de placeholder (não são prints reais) — troque pelos prints e nomes verdadeiros dos seus alunos quando tiver.</p>
+
+    </section>
+
+    <section class="faq" id="faq">
+
+        <div class="courses-header">
+            <h2>Perguntas frequentes</h2>
+            <p>Não achou sua dúvida aqui? Fala com a gente lá embaixo.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>Preciso saber programar antes de começar?</summary>
+                <p>Não. Nossas formações têm trilhas para quem está começando do absoluto zero, além de módulos avançados pra quem já tem experiência.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Os cursos têm certificado?</summary>
+                <p>Sim, todo curso e formação emite certificado de conclusão, com carga horária, ao final do conteúdo.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Por quanto tempo tenho acesso ao conteúdo?</summary>
+                <p>O acesso é vitalício — você pode revisar qualquer aula quantas vezes quiser, mesmo depois de concluir.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Tem suporte durante o curso?</summary>
+                <p>Sim, você tem acesso à nossa comunidade e ao suporte da equipe pra tirar dúvidas durante toda a jornada.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Quais formas de pagamento vocês aceitam?</summary>
+                <p>Cartão de crédito (parcelado), PIX e boleto. Os detalhes de cada formação aparecem na página de inscrição.</p>
+            </details>
+
+        </div>
+
+    </section>
+
+    <section class="contact" id="contato">
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <span class="section-eyebrow">Fale com a gente</span>
+                <h2>Ficou com alguma dúvida?</h2>
+                <p>Manda uma mensagem que a gente responde rapidinho, ou usa um dos outros canais abaixo.</p>
+
+                <div class="contact-details">
+                    <a href="mailto:contato@thedev.com">contato@thedev.com</a>
+                    <a href="tel:+5500000000000">+55 (00) 00000-0000</a>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+                <label for="contact-name">Nome</label>
+                <input type="text" id="contact-name" name="name" placeholder="Seu nome" required>
+
+                <label for="contact-email">E-mail</label>
+                <input type="email" id="contact-email" name="email" placeholder="seu@email.com" required>
+
+                <label for="contact-message">Mensagem</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Como podemos ajudar?" required></textarea>
+
+                <button type="submit" class="bntstart contact-submit">Enviar mensagem</button>
+                <p class="contact-form-note" id="contact-form-note" role="status" aria-live="polite"></p>
+            </form>
+
+        </div>
+
+    </section>
+
+    <section class="guarantee" id="garantia">
+
+        <div class="guarantee-card">
+
+            <div class="guarantee-seal">
+                <svg class="guarantee-seal-ring" viewBox="0 0 200 200">
+                    <defs>
+                        <path id="guaranteeCirclePath" d="M 100, 100 m -80, 0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"></path>
+                    </defs>
+                    <text font-size="9" letter-spacing="2.5" fill="currentColor">
+                        <textPath href="#guaranteeCirclePath">GARANTIA INCONDICIONAL &#8226; GARANTIA INCONDICIONAL &#8226; </textPath>
+                    </text>
+                </svg>
+                <div class="guarantee-seal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 20 5v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V5Z"></path>
+                        <polyline points="8.5 12 11 14.5 15.5 9.5"></polyline>
+                    </svg>
+                    <span>7 DIAS</span>
+                </div>
+            </div>
+
+            <div class="guarantee-content">
+                <span class="section-eyebrow">Risco zero pra você</span>
+                <h2>7 dias de garantia incondicional</h2>
+                <p>Você tem até <strong>7 dias</strong> depois da sua matrícula na <strong>The Dev</strong> pra explorar todos os cursos, formações e a comunidade. Se não for pra você, é só pedir reembolso. Sem burocracia, sem letra miúda.</p>
+
+                <div class="guarantee-steps">
+                    <div class="guarantee-step">
+                        <span class="guarantee-step-number">01</span>
+                        <p>Compre hoje e acesse imediatamente</p>
+                    </div>
+                    <div class="guarantee-step">
+                        <span class="guarantee-step-number">02</span>
+                        <p>Use a plataforma como quiser por 7 dias</p>
+                    </div>
+                    <div class="guarantee-step">
+                        <span class="guarantee-step-number">03</span>
+                        <p>Não gostou? Mande e-mail e receba 100% de volta</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="final-cta">
+        <h2>Pronto para dar o próximo passo?</h2>
+        <p>Escolha uma formação ou trilha e comece a construir sua carreira em tecnologia hoje mesmo.</p>
+        <a href="#cursos" class="button">Ver formações e trilhas</a>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <span class="footer-watermark" aria-hidden="true">THE DEV</span>
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <span>The Dev</span>
+                </a>
+                <p>Construindo experiências digitais com design moderno e código limpo.</p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="4"></rect>
+                            <polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"></polygon>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <line x1="7.5" y1="10.5" x2="7.5" y2="16.5"></line>
+                            <circle cx="7.5" cy="7.3" r="0.6" fill="currentColor" stroke="none"></circle>
+                            <path d="M11.5 16.5v-4a2 2 0 0 1 4 0v4"></path>
+                            <line x1="11.5" y1="10.5" x2="11.5" y2="16.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2-.2 4.5-1 4.5-4.5a3.6 3.6 0 0 0-1-2.5 3.4 3.4 0 0 0-.1-2.5s-.9-.3-2.9 1a10 10 0 0 0-5 0c-2-1.3-2.9-1-2.9-1a3.4 3.4 0 0 0-.1 2.5 3.6 3.6 0 0 0-1 2.5c0 3.5 2.5 4.3 4.5 4.5-.6.6-.6 1.2-.5 2V19"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <a href="#">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#parceiros">Parceiros</a>
+                <a href="#cursos">Cursos</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Cursos</h4>
+                <a href="#cursos">Formação Frontend</a>
+                <a href="#cursos">Formação Backend</a>
+                <a href="#cursos">Formação Full Stack</a>
+                <a href="#cursos">Formação IA &amp; Automações</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <a href="mailto:contato@thedev.com">contato@thedev.com</a>
+                <a href="tel:+5500000000000">+55 (22)9 7406-6456</a>
+                <a href="#contato">Suporte</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Dev. Todos os direitos reservados.</p>
+            <div class="footer-legal">
+                <a href="#">Termos de uso</a>
+                <a href="#">Privacidade</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+
+
+
+</body>
+
+</html>
